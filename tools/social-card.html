@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Link-preview card (og:image). Render with: node social-card.mjs -->
+<html><head><meta charset="utf-8"><style>
+	html, body { margin: 0; }
+	body {
+		width: 1200px; height: 630px; overflow: hidden; position: relative;
+		background: radial-gradient(ellipse at 80% 110%, rgb(250 204 21 / 0.18), transparent 60%), #0b0b0d;
+		color: #f4f4f5; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	}
+	.text { position: absolute; left: 72px; top: 72px; width: 520px; }
+	.text img { width: 150px; display: block; margin-bottom: 28px; }
+	h1 { font-size: 58px; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 22px; }
+	p { font-size: 25px; line-height: 1.4; color: #a1a1aa; margin: 0; }
+	.url { position: absolute; left: 72px; bottom: 56px; font-size: 22px; font-weight: 600; color: #facc15; }
+	.shot {
+		position: absolute; left: 640px; top: 96px; width: 760px;
+		border-radius: 14px; border: 1px solid #27272a;
+		box-shadow: 0 30px 80px -30px rgb(250 204 21 / 0.25);
+	}
+</style></head><body>
+	<div class="text">
+		<img src="../assets/nasty-white.svg" alt="">
+		<h1>A NAS appliance built on bcachefs.</h1>
+		<p>NFS, SMB, iSCSI and NVMe-oF from one web UI. Atomic updates, one-click rollback.</p>
+	</div>
+	<div class="url">nasty-project.eu</div>
+	<img class="shot" src="../shots/dark/dashboard.webp" alt="">
+</body></html>
