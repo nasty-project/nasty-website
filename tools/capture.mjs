@@ -49,7 +49,9 @@ for (const theme of ['light', 'dark']) {
 			const start = from && [...main.querySelectorAll('h1,h2,h3')].find((h) => h.textContent.trim() === from);
 			if (start) main.scrollTop = start.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 24;
 			const box = main.getBoundingClientRect();
-			const bottom = Math.max(...[...main.querySelectorAll(':scope > *')].map((el) => el.getBoundingClientRect().bottom));
+			// A table taller than the window would be cut mid-row: hide the rows that don't fit whole.
+			for (const tr of main.querySelectorAll('tbody tr')) if (tr.getBoundingClientRect().bottom + 24 > box.bottom) tr.style.display = 'none';
+			const bottom =Math.max(...[...main.querySelectorAll(':scope > *')].map((el) => el.getBoundingClientRect().bottom));
 			const top = start ? Math.max(box.y, start.getBoundingClientRect().top - 24) : box.y;
 			return { x: box.x, y: top, width: box.width, height: Math.min(bottom + 24, box.bottom) - top };
 		}, from);
